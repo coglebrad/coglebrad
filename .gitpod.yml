@@ -1,0 +1,18 @@
+image: gitpod/workspace-node
+
+tasks:
+  - name: Install & Setup
+    init: |
+      npm install
+      npx playwright install
+      npx playwright install-deps
+    command: npx playwright test
+
+vscode:
+  extensions:
+    - ms-playwright.playwright
+    - dbaeumer.vscode-eslint
+
+ports:
+  - port: 9323
+    onOpen: open-preview
